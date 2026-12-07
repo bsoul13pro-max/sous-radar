@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Le Radar</title>
-<meta name="claude:search" content="Maquette du site du média Le Radar : innovation, nouvelles applis, concepts qui arrivent et tendances. Page d'accueil sombre avec un écran radar animé, cartes d'articles filtrables par rubrique, modèle d'article sur fond clair, pages À propos, Annonceurs et Mentions légales. Ressemble à un site de veille tech ou de newsletter d'actualité.">
-<meta name="description" content="Le Radar : ce qui bouge, ce qui arrive, ce qu'il faut découvrir. Innovation, nouvelles applis, concepts et tendances.">
+<title>Sous Radar</title>
+<meta name="claude:search" content="Maquette du site du média Sous Radar : innovation, nouvelles applis, concepts qui arrivent et tendances. Page d'accueil sombre avec un écran radar animé, cartes d'articles filtrables par rubrique, modèle d'article sur fond clair, pages À propos, Annonceurs et Mentions légales. Ressemble à un site de veille tech ou de newsletter d'actualité.">
+<meta name="description" content="Sous Radar : ce qui bouge, ce qui arrive, ce qu'il faut découvrir. Innovation, nouvelles applis, concepts et tendances.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 /* VOICE  : veille factuelle, en « on », une date ou un chiffre dès la 1re ligne
-   IDEA   : un écran de radar qui repère ce qui arrive avant les autres
+   IDEA   : repérer ce qui passe encore sous le radar
    PICTURE: radar animé, chaque point détecté = une rubrique
    COLOUR+TYPE : charbon #121417, blanc cassé #F5F5F0, lime #C6F135, orange #FF5A1F / #B93A0B ; Space Grotesk, Inter, JetBrains Mono
    LAYOUT : accueil sombre (titre + radar), cartes en grille, articles longs sur fond clair */
@@ -121,13 +121,13 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="ecran" viewBox="0 0 76 76"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="38" cy="38" r="34"/><circle cx="38" cy="38" r="22"/><circle cx="38" cy="38" r="10"/></g><line x1="38" y1="38" x2="68" y2="22" stroke="currentColor" stroke-width="3"/><circle cx="56" cy="20" r="7" fill="#C6F135"/></symbol>
+    <symbol id="ecran" viewBox="0 0 76 76"><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M8 44 A30 30 0 0 1 68 44"/><path d="M22 44 A16 16 0 0 1 54 44"/><line x1="4" y1="44" x2="72" y2="44"/><line x1="38" y1="44" x2="58" y2="22"/></g><circle cx="38" cy="44" r="3.5" fill="currentColor"/><circle cx="52" cy="60" r="7" fill="#C6F135"/></symbol>
   </defs>
 </svg>
 
 <header>
   <div class="wrap bar">
-    <a class="logo" href="#accueil" aria-label="Le Radar, accueil"><svg width="40" height="40" aria-hidden="true"><use href="#ecran"/></svg><b>LE RADAR</b></a>
+    <a class="logo" href="#accueil" aria-label="Sous Radar, accueil"><svg width="40" height="40" aria-hidden="true"><use href="#ecran"/></svg><b>SOUS RADAR</b></a>
     <nav aria-label="Navigation principale"><ul>
       <li><a href="#accueil">Accueil</a></li>
       <li><a href="#article">Article</a></li>
@@ -144,7 +144,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
     <div>
       <p class="mono" style="color:var(--lime);margin:0 0 14px">Innovation · Applis · Concepts · Tendances</p>
       <h1>Ce qui bouge.<br>Ce qui arrive.<br>Ce qu'il faut découvrir.</h1>
-      <p class="lead">Le Radar repère les nouvelles applis, les concepts qui arrivent et les tendances avant qu'elles soient partout. Le fait, la date, le chiffre. Puis notre avis.</p>
+      <p class="lead">Sous Radar repère les nouvelles applis, les concepts qui arrivent et les tendances pendant qu'ils passent encore sous le radar, avant qu'ils soient partout. Le fait, la date, le chiffre. Puis notre avis.</p>
       <div class="actions">
         <a class="btn lime" href="#derniers">Lire les derniers articles</a>
         <a class="btn ligne" href="#lettre">Recevoir la lettre</a>
@@ -178,7 +178,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
 
   <div class="band" id="derniers" style="padding-top:0"><div class="wrap">
     <div class="titre-sec">
-      <h2>Sur le radar</h2>
+      <h2>Repéré sous le radar</h2>
       <div class="filtres" role="group" aria-label="Filtrer par rubrique" id="filtres"></div>
     </div>
     <div class="grille" id="grille"></div>
@@ -197,7 +197,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
   <div class="band" id="lettre" style="padding-top:0"><div class="wrap">
     <div class="lettre">
       <div>
-        <h2>La lettre du Radar</h2>
+        <h2>La lettre de Sous Radar</h2>
         <p>Les nouveautés repérées, dans votre boîte mail. Fréquence à définir.</p>
       </div>
       <form id="form-lettre" novalidate>
@@ -245,7 +245,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
   <div class="band"><div class="wrap"><div class="lecture">
     <p class="mono" style="color:var(--gris-c);margin:0">À propos</p>
     <h1>La veille qui repère avant les autres</h1>
-    <p class="chapeau">Le Radar parle d'innovation, de nouvelles applis, de concepts qui arrivent et de tendances. On écrit court, on donne les faits, puis notre avis.</p>
+    <p class="chapeau">Sous Radar parle d'innovation, de nouvelles applis, de concepts qui arrivent et de tendances. On écrit court, on donne les faits, puis notre avis.</p>
     <h2>Ce qu'on couvre</h2>
     <ul>
       <li><b>Applis</b> : les nouveaux outils qui méritent d'être testés.</li>
@@ -261,7 +261,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
       <li>Un contenu payé ou lié à un projet de l'éditeur est toujours signalé.</li>
     </ul>
     <h2>Qui écrit</h2>
-    <p>Le Radar est rédigé par Benoît Souloumiac. Il fait partie de trois médias : Le Radar, Les Bons Côtés et Ça mérite d'être connu.</p>
+    <p>Sous Radar est rédigé par Benoît Souloumiac. Il fait partie de trois médias : Sous Radar, Les Bons Côtés et Ça mérite d'être connu.</p>
     <h2>Proposer un sujet</h2>
     <p>Adresse de contact : <span class="vide">à compléter</span></p>
   </div></div></div>
@@ -272,10 +272,10 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
   <div class="band"><div class="wrap"><div class="lecture">
     <p class="mono" style="color:var(--gris-c);margin:0">Annonceurs</p>
     <h1>Faire connaître votre nouveauté</h1>
-    <p class="chapeau">Vous lancez une appli, un service ou un concept ? Le Radar peut le présenter à ses lecteurs dans un article rédigé selon sa méthode : Quoi, Pourquoi c'est nouveau, À suivre ?</p>
+    <p class="chapeau">Vous lancez une appli, un service ou un concept ? Sous Radar peut le présenter à ses lecteurs dans un article rédigé selon sa méthode : Quoi, Pourquoi c'est nouveau, À suivre ?</p>
     <div class="offres">
       <div class="offre"><h3>Article sponsorisé</h3><p>Un article complet sur votre projet, signalé comme sponsorisé.</p><p class="vide" style="margin-top:8px">Tarif : à définir</p></div>
-      <div class="offre"><h3>Présence dans la lettre</h3><p>Une mention de votre projet dans la lettre du Radar.</p><p class="vide" style="margin-top:8px">Tarif : à définir</p></div>
+      <div class="offre"><h3>Présence dans la lettre</h3><p>Une mention de votre projet dans la lettre de Sous Radar.</p><p class="vide" style="margin-top:8px">Tarif : à définir</p></div>
     </div>
     <div class="encadre"><b>Transparence</b><br>La loi impose qu'une publicité en ligne soit clairement identifiée, avec le nom de l'annonceur (article 20 de la LCEN). Tous les contenus payés portent donc une mention visible. <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000018048180">Lire l'article 20 sur Légifrance</a></div>
     <p>Contact annonceurs : <span class="vide">à compléter</span></p>
@@ -304,7 +304,7 @@ footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris
 
 <footer>
   <div class="wrap pied">
-    <div><b style="color:var(--blanc);font-family:'Space Grotesk',sans-serif">LE RADAR</b><br>Ce qui bouge. Ce qui arrive. Ce qu'il faut découvrir.</div>
+    <div><b style="color:var(--blanc);font-family:'Space Grotesk',sans-serif">SOUS RADAR</b><br>Ce qui bouge. Ce qui arrive. Ce qu'il faut découvrir.</div>
     <ul>
       <li><a href="#a-propos">À propos</a></li>
       <li><a href="#annonceurs">Annonceurs</a></li>
