@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le Radar</title>
+<meta name="claude:search" content="Maquette du site du média Le Radar : innovation, nouvelles applis, concepts qui arrivent et tendances. Page d'accueil sombre avec un écran radar animé, cartes d'articles filtrables par rubrique, modèle d'article sur fond clair, pages À propos, Annonceurs et Mentions légales. Ressemble à un site de veille tech ou de newsletter d'actualité.">
+<meta name="description" content="Le Radar : ce qui bouge, ce qui arrive, ce qu'il faut découvrir. Innovation, nouvelles applis, concepts et tendances.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* VOICE  : veille factuelle, en « on », une date ou un chiffre dès la 1re ligne
+   IDEA   : un écran de radar qui repère ce qui arrive avant les autres
+   PICTURE: radar animé, chaque point détecté = une rubrique
+   COLOUR+TYPE : charbon #121417, blanc cassé #F5F5F0, lime #C6F135, orange #FF5A1F / #B93A0B ; Space Grotesk, Inter, JetBrains Mono
+   LAYOUT : accueil sombre (titre + radar), cartes en grille, articles longs sur fond clair */
+:root{--noir:#121417;--noir2:#1C1F24;--trait:#2A2E35;--blanc:#F5F5F0;--gris:#9AA0A8;--gris2:#D4D6DA;--lime:#C6F135;--orange:#FF5A1F;--orangef:#B93A0B;--encre:#121417;--gris-c:#555B63}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--noir);color:var(--blanc);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--lime)}a:hover{color:var(--blanc)}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.08;text-wrap:balance;margin:0}
+.mono{font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.5px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(36px,5vw,72px) 0}
+/* En-tête */
+header{position:sticky;top:0;z-index:10;background:rgba(18,20,23,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--trait)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:68px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--blanc)}
+.logo b{font:700 26px/1 "Space Grotesk",sans-serif;letter-spacing:-.5px}
+nav ul{display:flex;flex-wrap:wrap;gap:4px;list-style:none;margin:0;padding:0}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:6px;color:var(--gris2);text-decoration:none;font-weight:500}
+nav a:hover,nav a[aria-current=page]{color:var(--noir);background:var(--lime)}
+/* Accueil : héros */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-1.5px}
+.hero p.lead{font-size:19px;color:var(--gris2);max-width:34em;margin:20px 0 28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:0;font:700 16px/1 Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.lime{background:var(--lime);color:var(--noir)}.btn.lime:hover{background:var(--blanc);color:var(--noir)}
+.btn.ligne{background:transparent;color:var(--blanc);border:1px solid var(--blanc)}.btn.ligne:hover{background:var(--blanc);color:var(--noir)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.radar{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.radar svg{width:100%;height:100%;display:block}
+.sweep{transform-origin:200px 200px;animation:tour 6s linear infinite}
+@keyframes tour{to{transform:rotate(360deg)}}
+.ping{animation:ping 6s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%,8%{opacity:1}60%,100%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.sweep,.ping{animation:none}}
+/* Rubriques + cartes */
+.titre-sec{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.titre-sec h2{font-size:clamp(30px,4vw,42px)}
+.filtres{display:flex;flex-wrap:wrap;gap:8px}
+.filtres button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--trait);background:transparent;color:var(--gris2);font:500 15px Inter,sans-serif;cursor:pointer}
+.filtres button[aria-pressed=true]{background:var(--blanc);color:var(--noir);border-color:var(--blanc)}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.carte{background:var(--noir2);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--blanc);transition:transform .2s}
+.carte:hover{color:var(--blanc);transform:translateY(-3px)}
+.carte:hover h3{text-decoration:underline;text-decoration-color:var(--lime);text-underline-offset:4px}
+.carte .meta{display:flex;justify-content:space-between;align-items:center;color:var(--gris)}
+.tag{display:inline-block;padding:4px 8px;border-radius:4px;font-weight:700;color:var(--noir);background:var(--lime)}
+.tag.o{background:var(--orange)}.tag.b{background:transparent;color:var(--blanc);border:1px solid var(--blanc);padding:3px 8px}
+.visuel{aspect-ratio:16/9;border-radius:6px;background:var(--trait);display:grid;place-items:center;overflow:hidden}
+.visuel svg{width:46%;opacity:.55}
+.carte h3{font-size:21px;line-height:1.2}
+.carte p{margin:0;color:var(--gris2);font-size:15px}
+.carte.une{grid-column:span 2}.carte.une h3{font-size:30px}
+.note{color:var(--gris);font-size:14px;margin-top:16px}
+/* Méthode */
+.methode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.etape{border-top:2px solid var(--lime);padding-top:16px}
+.etape h3{font-size:24px;margin:8px 0}
+.etape p{margin:0;color:var(--gris2)}
+/* Newsletter */
+.lettre{background:var(--lime);color:var(--noir);border-radius:14px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
+.lettre h2{font-size:clamp(28px,3.6vw,40px)}
+.lettre p{margin:10px 0 0}
+.lettre form{display:flex;flex-wrap:wrap;gap:10px}
+.lettre label{width:100%;font-weight:700}
+.lettre input{flex:1 1 220px;min-height:48px;padding:0 14px;border-radius:6px;border:2px solid var(--noir);font:16px Inter,sans-serif;background:#fff;color:var(--noir)}
+.lettre .btn{background:var(--noir);color:var(--lime)}
+.lettre :focus-visible{outline-color:var(--noir)}
+#msg{width:100%;margin:0;font-size:15px;min-height:1.5em}
+/* Pages claires (article, à propos...) */
+.clair{background:var(--blanc);color:var(--encre)}
+.clair a{color:var(--orangef)}.clair a:hover{color:var(--encre)}
+.clair :focus-visible{outline-color:var(--orangef)}
+.lecture{max-width:720px;margin:0 auto}
+.lecture h1{font-size:clamp(34px,5vw,52px);letter-spacing:-1px;margin:14px 0 18px}
+.chapeau{font-size:20px;line-height:1.5;color:#2A2E35;margin:0 0 28px}
+.lecture h2{font-size:26px;margin:36px 0 10px}
+.lecture p,.lecture li{font-size:17px}
+.fil{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;color:var(--gris-c)}
+.fil .tag{background:var(--encre);color:var(--lime)}
+.illus{aspect-ratio:16/8;border-radius:8px;background:var(--noir);display:grid;place-items:center;margin:0 0 8px}
+.illus svg{width:28%}
+.legende{color:var(--gris-c);font-size:14px;margin:0 0 24px}
+.encadre{background:#E8E8E1;border-radius:8px;padding:18px 20px;margin:28px 0;font-size:15px}
+.encadre.pub{border:2px solid var(--orangef);background:transparent}
+.encadre b{font-family:"Space Grotesk",sans-serif}
+.avis{border-left:0;background:var(--encre);color:var(--blanc);border-radius:8px;padding:20px 22px}
+.avis h2{color:var(--lime);margin-top:0}
+.avis p{margin:0}
+.vide{color:var(--gris-c);font-style:italic}
+dl.infos{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:10px 20px;margin:20px 0}
+dl.infos dt{font-weight:700}dl.infos dd{margin:0}
+.offres{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0}
+.offre{border:1px solid #C9CBC4;border-radius:8px;padding:18px}
+.offre h3{font-size:21px;margin-bottom:6px}.offre p{margin:0;font-size:15px}
+/* Pied */
+footer{border-top:1px solid var(--trait);background:var(--noir);color:var(--gris)}
+.pied{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;padding:32px 0;font-size:14px}
+.pied ul{display:flex;flex-wrap:wrap;gap:8px 20px;list-style:none;margin:0;padding:0}
+.pied a{color:var(--gris2)}
+.vue[hidden]{display:none}
+@media (max-width:900px){.grille{grid-template-columns:repeat(2,minmax(0,1fr))}.carte.une{grid-column:span 2}}
+@media (max-width:720px){.hero,.lettre,.methode,.offres{grid-template-columns:minmax(0,1fr)}.radar{max-width:360px;order:-1}}
+@media (max-width:600px){.grille{grid-template-columns:minmax(0,1fr)}.carte.une{grid-column:auto}.carte.une h3{font-size:24px}dl.infos{grid-template-columns:minmax(0,1fr)}dl.infos dd{margin-bottom:8px}nav a{padding:0 10px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ecran" viewBox="0 0 76 76"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="38" cy="38" r="34"/><circle cx="38" cy="38" r="22"/><circle cx="38" cy="38" r="10"/></g><line x1="38" y1="38" x2="68" y2="22" stroke="currentColor" stroke-width="3"/><circle cx="56" cy="20" r="7" fill="#C6F135"/></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#accueil" aria-label="Le Radar, accueil"><svg width="40" height="40" aria-hidden="true"><use href="#ecran"/></svg><b>LE RADAR</b></a>
+    <nav aria-label="Navigation principale"><ul>
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#article">Article</a></li>
+      <li><a href="#a-propos">À propos</a></li>
+      <li><a href="#annonceurs">Annonceurs</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="vue" id="v-accueil">
+  <div class="band"><div class="wrap hero">
+    <div>
+      <p class="mono" style="color:var(--lime);margin:0 0 14px">Innovation · Applis · Concepts · Tendances</p>
+      <h1>Ce qui bouge.<br>Ce qui arrive.<br>Ce qu'il faut découvrir.</h1>
+      <p class="lead">Le Radar repère les nouvelles applis, les concepts qui arrivent et les tendances avant qu'elles soient partout. Le fait, la date, le chiffre. Puis notre avis.</p>
+      <div class="actions">
+        <a class="btn lime" href="#derniers">Lire les derniers articles</a>
+        <a class="btn ligne" href="#lettre">Recevoir la lettre</a>
+      </div>
+    </div>
+    <div class="radar">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Écran radar : quatre points détectés, un par rubrique">
+        <defs>
+          <radialGradient id="fond" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#1F2620"/><stop offset="1" stop-color="#121417"/></radialGradient>
+          <linearGradient id="faisceau" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C6F135" stop-opacity="0"/><stop offset="1" stop-color="#C6F135" stop-opacity=".35"/></linearGradient>
+        </defs>
+        <circle cx="200" cy="200" r="190" fill="url(#fond)" stroke="#2A2E35" stroke-width="2"/>
+        <g fill="none" stroke="#2A2E35" stroke-width="1.5">
+          <circle cx="200" cy="200" r="142"/><circle cx="200" cy="200" r="95"/><circle cx="200" cy="200" r="48"/>
+          <line x1="10" y1="200" x2="390" y2="200"/><line x1="200" y1="10" x2="200" y2="390"/>
+        </g>
+        <g class="sweep">
+          <path d="M200 200 L390 200 A190 190 0 0 0 364.5 105 Z" fill="url(#faisceau)"/>
+          <line x1="200" y1="200" x2="390" y2="200" stroke="#C6F135" stroke-width="2.5"/>
+        </g>
+        <g font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#F5F5F0">
+          <circle class="ping" cx="286" cy="118" r="8" fill="#C6F135"/><text x="300" y="104">APPLIS</text>
+          <circle class="ping" cx="110" cy="146" r="7" fill="#FF5A1F" style="animation-delay:-1.5s"/><text x="40" y="128">TENDANCES</text>
+          <circle class="ping" cx="132" cy="288" r="7" fill="#C6F135" style="animation-delay:-3s"/><text x="70" y="318">LOCAL</text>
+          <circle class="ping" cx="282" cy="262" r="6" fill="#F5F5F0" style="animation-delay:-4.5s"/><text x="296" y="290">CONCEPTS</text>
+        </g>
+        <circle cx="200" cy="200" r="5" fill="#C6F135"/>
+      </svg>
+    </div>
+  </div></div>
+
+  <div class="band" id="derniers" style="padding-top:0"><div class="wrap">
+    <div class="titre-sec">
+      <h2>Sur le radar</h2>
+      <div class="filtres" role="group" aria-label="Filtrer par rubrique" id="filtres"></div>
+    </div>
+    <div class="grille" id="grille"></div>
+    <p class="note">Titres d'exemple pour la maquette : aucun article n'est encore publié.</p>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="titre-sec"><h2>Comment on écrit chaque article</h2></div>
+    <div class="methode">
+      <div class="etape"><span class="mono" style="color:var(--lime)">Étape 1</span><h3>Quoi</h3><p>Le fait en une phrase, avec une date ou un chiffre dès la première ligne.</p></div>
+      <div class="etape"><span class="mono" style="color:var(--lime)">Étape 2</span><h3>Pourquoi c'est nouveau</h3><p>Ce qui change par rapport à ce qui existe déjà. Pas de « révolutionnaire ».</p></div>
+      <div class="etape"><span class="mono" style="color:var(--lime)">Étape 3</span><h3>À suivre ?</h3><p>Notre avis en deux lignes : on y croit, on attend de voir, ou on passe.</p></div>
+    </div>
+  </div></div>
+
+  <div class="band" id="lettre" style="padding-top:0"><div class="wrap">
+    <div class="lettre">
+      <div>
+        <h2>La lettre du Radar</h2>
+        <p>Les nouveautés repérées, dans votre boîte mail. Fréquence à définir.</p>
+      </div>
+      <form id="form-lettre" novalidate>
+        <label for="email">Votre adresse e-mail</label>
+        <input id="email" type="email" autocomplete="email" placeholder="nom@exemple.fr" required>
+        <button class="btn" type="submit">S'inscrire</button>
+        <p id="msg" role="status"></p>
+      </form>
+    </div>
+  </div></div>
+</section>
+
+<!-- ============ ARTICLE (modèle) ============ -->
+<section class="vue clair" id="v-article" hidden>
+  <div class="band"><div class="wrap"><article class="lecture">
+    <div class="fil mono"><span class="tag">APPLIS</span><span>Modèle d'article</span><span>Date de publication</span><span>Lecture : 3 min</span></div>
+    <h1>Titre de l'article : le fait principal, en moins de 12 mots</h1>
+    <p class="chapeau">Le chapeau résume le fait avec une date ou un chiffre dès la première phrase. Le lecteur sait en deux lignes ce qui arrive, où et pour qui.</p>
+    <div class="illus" aria-hidden="true"><svg viewBox="0 0 76 76" style="color:#F5F5F0"><use href="#ecran"/></svg></div>
+    <p class="legende">Emplacement du visuel : capture d'écran ou produit détouré sur fond sombre.</p>
+
+    <h2>Quoi</h2>
+    <p class="vide">Le fait en une phrase. Qui lance quoi, quand, où. On cite le chiffre qui compte et sa source.</p>
+
+    <h2>Pourquoi c'est nouveau</h2>
+    <p class="vide">Ce qui existait avant, et ce que ce projet change. Deux ou trois paragraphes courts, avec des faits vérifiables.</p>
+
+    <div class="avis">
+      <h2>À suivre ?</h2>
+      <p class="vide" style="color:var(--gris2)">Notre avis en deux lignes : on y croit, on attend de voir, ou on passe. Et pourquoi.</p>
+    </div>
+
+    <div class="encadre pub">
+      <b>Mention à afficher quand l'article parle d'un projet de l'éditeur ou d'un annonceur</b><br>
+      « Contenu sur un projet de l'éditeur » ou « Article sponsorisé par [nom de l'annonceur] ». Formulation à faire valider (CCI ou BGE).
+    </div>
+
+    <div class="encadre"><b>Sources</b><br>Liste des liens consultés pour l'article.</div>
+    <p><a href="#accueil">← Retour à l'accueil</a></p>
+  </article></div></div>
+</section>
+
+<!-- ============ À PROPOS ============ -->
+<section class="vue clair" id="v-a-propos" hidden>
+  <div class="band"><div class="wrap"><div class="lecture">
+    <p class="mono" style="color:var(--gris-c);margin:0">À propos</p>
+    <h1>La veille qui repère avant les autres</h1>
+    <p class="chapeau">Le Radar parle d'innovation, de nouvelles applis, de concepts qui arrivent et de tendances. On écrit court, on donne les faits, puis notre avis.</p>
+    <h2>Ce qu'on couvre</h2>
+    <ul>
+      <li><b>Applis</b> : les nouveaux outils qui méritent d'être testés.</li>
+      <li><b>Concepts</b> : les idées et services qui arrivent.</li>
+      <li><b>Tendances</b> : ce qui change dans la façon de consommer, travailler ou se déplacer.</li>
+      <li><b>Local</b> : les innovations nées près de chez nous.</li>
+    </ul>
+    <h2>Nos règles</h2>
+    <ul>
+      <li>Une date ou un chiffre dès la première ligne.</li>
+      <li>Pas de superlatifs : on montre, on ne s'emballe pas.</li>
+      <li>Chaque article cite ses sources.</li>
+      <li>Un contenu payé ou lié à un projet de l'éditeur est toujours signalé.</li>
+    </ul>
+    <h2>Qui écrit</h2>
+    <p>Le Radar est rédigé par Benoît Souloumiac. Il fait partie de trois médias : Le Radar, Les Bons Côtés et Ça mérite d'être connu.</p>
+    <h2>Proposer un sujet</h2>
+    <p>Adresse de contact : <span class="vide">à compléter</span></p>
+  </div></div></div>
+</section>
+
+<!-- ============ ANNONCEURS ============ -->
+<section class="vue clair" id="v-annonceurs" hidden>
+  <div class="band"><div class="wrap"><div class="lecture">
+    <p class="mono" style="color:var(--gris-c);margin:0">Annonceurs</p>
+    <h1>Faire connaître votre nouveauté</h1>
+    <p class="chapeau">Vous lancez une appli, un service ou un concept ? Le Radar peut le présenter à ses lecteurs dans un article rédigé selon sa méthode : Quoi, Pourquoi c'est nouveau, À suivre ?</p>
+    <div class="offres">
+      <div class="offre"><h3>Article sponsorisé</h3><p>Un article complet sur votre projet, signalé comme sponsorisé.</p><p class="vide" style="margin-top:8px">Tarif : à définir</p></div>
+      <div class="offre"><h3>Présence dans la lettre</h3><p>Une mention de votre projet dans la lettre du Radar.</p><p class="vide" style="margin-top:8px">Tarif : à définir</p></div>
+    </div>
+    <div class="encadre"><b>Transparence</b><br>La loi impose qu'une publicité en ligne soit clairement identifiée, avec le nom de l'annonceur (article 20 de la LCEN). Tous les contenus payés portent donc une mention visible. <a href="https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000018048180">Lire l'article 20 sur Légifrance</a></div>
+    <p>Contact annonceurs : <span class="vide">à compléter</span></p>
+  </div></div></div>
+</section>
+
+<!-- ============ MENTIONS LÉGALES ============ -->
+<section class="vue clair" id="v-mentions" hidden>
+  <div class="band"><div class="wrap"><div class="lecture">
+    <p class="mono" style="color:var(--gris-c);margin:0">Mentions légales</p>
+    <h1>Mentions légales</h1>
+    <p class="chapeau">Informations à compléter avant la mise en ligne. Les champs vides doivent être remplis par l'éditeur.</p>
+    <dl class="infos">
+      <dt>Éditeur</dt><dd class="vide">Nom ou raison sociale, forme juridique</dd>
+      <dt>Adresse</dt><dd class="vide">À compléter</dd>
+      <dt>SIRET</dt><dd class="vide">À compléter</dd>
+      <dt>Directeur de la publication</dt><dd class="vide">À compléter</dd>
+      <dt>Contact</dt><dd class="vide">Adresse e-mail ou téléphone</dd>
+      <dt>Hébergeur</dt><dd class="vide">Nom, adresse et téléphone de l'hébergeur du VPS</dd>
+    </dl>
+    <h2>Données personnelles</h2>
+    <p class="vide">À rédiger : quelles données sont collectées (inscription à la lettre), pourquoi, combien de temps, et comment demander leur suppression.</p>
+  </div></div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap pied">
+    <div><b style="color:var(--blanc);font-family:'Space Grotesk',sans-serif">LE RADAR</b><br>Ce qui bouge. Ce qui arrive. Ce qu'il faut découvrir.</div>
+    <ul>
+      <li><a href="#a-propos">À propos</a></li>
+      <li><a href="#annonceurs">Annonceurs</a></li>
+      <li><a href="#mentions">Mentions légales</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+{
+  const articles = [
+    {r:'Applis', t:"Cette appli marseillaise veut remplacer les tickets de cantine", p:"Ce qu'elle fait, depuis quand, combien d'écoles l'utilisent.", tag:'NOUVEAU', c:'', une:true},
+    {r:'Tendances', t:"3 tendances qui arrivent dans les PME en 2027", p:"Ce qui change dans l'organisation des petites entreprises.", tag:'À SUIVRE', c:'o'},
+    {r:'Local', t:"Sans CSE, les PME s'organisent : un nouveau service arrive en Provence", p:"Comment les entreprises de 10 à 50 salariés s'y prennent.", tag:'LOCAL', c:'b'},
+    {r:'Concepts', t:"Recruter en vidéo : le format qui arrive dans les petites entreprises", p:"Pourquoi des annonces filmées plutôt qu'un texte.", tag:'CONCEPT', c:'b'},
+    {r:'Applis', t:"Trouver une idée de sortie en 30 secondes : ce que proposent les nouvelles applis", p:"Comparaison de ce qui existe et de ce qui arrive.", tag:'NOUVEAU', c:''},
+    {r:'Local', t:"Cette initiative locale commence à faire parler d'elle", p:"Qui la porte, ce qu'elle a déjà fait, ce qui vient.", tag:'LOCAL', c:'b'}
+  ];
+  const rubriques = ['Tout', 'Applis', 'Concepts', 'Tendances', 'Local'];
+  const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  const grille = document.getElementById('grille');
+  const filtres = document.getElementById('filtres');
+  let choix = 'Tout';
+
+  function rendre() {
+    const liste = articles.filter(a => choix === 'Tout' || a.r === choix);
+    grille.innerHTML = liste.map((a, i) => `
+      <a class="carte${a.une && choix === 'Tout' ? ' une' : ''}" href="#article">
+        <div class="meta mono"><span class="tag ${a.c}">${esc(a.tag)}</span><span>${esc(a.r)} · exemple</span></div>
+        <div class="visuel" aria-hidden="true"><svg viewBox="0 0 76 76" style="color:#9AA0A8"><use href="#ecran"/></svg></div>
+        <h3>${esc(a.t)}</h3>
+        <p>${esc(a.p)}</p>
+      </a>`).join('');
+    filtres.innerHTML = rubriques.map(r => `<button type="button" aria-pressed="${r === choix}" data-r="${esc(r)}">${esc(r)}</button>`).join('');
+  }
+  filtres.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    choix = b.dataset.r;
+    rendre();
+  });
+  rendre();
+
+  const vues = ['accueil', 'article', 'a-propos', 'annonceurs', 'mentions'];
+  const ancres = ['derniers', 'lettre'];
+  function router() {
+    const h = location.hash.slice(1);
+    const vue = vues.includes(h) ? h : 'accueil';
+    for (const v of vues) document.getElementById('v-' + v).hidden = v !== vue;
+    document.querySelectorAll('nav a').forEach(a => {
+      if (a.getAttribute('href') === '#' + vue) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (ancres.includes(h)) document.getElementById(h).scrollIntoView();
+    else window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', router);
+  router();
+
+  document.getElementById('form-lettre').addEventListener('submit', e => {
+    e.preventDefault();
+    const champ = document.getElementById('email');
+    const msg = document.getElementById('msg');
+    if (!champ.checkValidity()) { msg.textContent = "Cette adresse e-mail ne semble pas valide."; champ.focus(); return; }
+    msg.textContent = "Maquette : l'inscription n'est pas encore reliée à un outil d'envoi. Aucune adresse n'a été enregistrée.";
+  });
+}
+</script>
+</body>
+</html>
